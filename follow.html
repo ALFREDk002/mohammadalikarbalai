@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ایتا - دنبال کردن</title>
+    <title>ایتا - 500 دنبال کننده</title>
     <style>
         /* تنظیمات پایه و ریست قالب */
         * {
@@ -40,6 +40,33 @@
             justify-content: space-between;
             align-items: center;
             padding: 2rem 1rem;
+        }
+
+        /* دکمه تغییر زبان - بالا سمت راست */
+        .lang-toggle {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 10;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-toggle:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(0, 191, 255, 0.6);
+            box-shadow: 0 0 18px rgba(0, 191, 255, 0.35);
+            transform: translateY(-2px);
         }
 
         /* باکس اصلی معرفی با بلور کمتر شده و شیشه‌ای شفاف */
@@ -171,6 +198,13 @@
             .h3-1 {
                 font-size: 0.9rem;
             }
+
+            .lang-toggle {
+                top: 1rem;
+                right: 1rem;
+                padding: 6px 12px;
+                font-size: 0.75rem;
+            }
         }
     </style>
 </head>
@@ -181,19 +215,23 @@
 
     <!-- کانتینر اصلی محتوا روی لایه انیمیشن -->
     <main class="main-container">
+
+        <!-- دکمه تغییر زبان -->
+        <button class="lang-toggle" id="langToggle">EN</button>
+
         <section class="wrapper">
             <!-- کلمه ایتا با همان استایل و انیمیشن عدد 404 -->
-            <div class="error-code">ایتا</div>
+            <div class="error-code" id="brandText">ایتا</div>
             
-            <h1 class="h1-1">500 FOLLOWERS</h1>
+            <h1 class="h1-1" id="titleText">500 دنبال کننده</h1>
             
-            <h3 class="h3-1">
-              در چنل ایتا عضو شوید!
+            <h3 class="h3-1" id="descText">
+                در چنل ایتا عضو شوید!
             </h3>
             
             <!-- دکمه هدایت به صفحه دنبال کردن (آدرس خود را جایگزین کنید) -->
-            <a href="#" class="space-button-link">
-                <button class="space-button">دنبال کردن</button>
+            <a href="https://eitaa.com/cafe_code/" class="space-button-link">
+                <button class="space-button" id="followBtn">دنبال کردن</button>
             </a>
         </section>
 
@@ -203,7 +241,7 @@
         </footer>
     </main>
 
-    <!-- جاوااسکریپت انیمیشن ستاره‌ها و شهاب‌سنگ‌ها (بدون تغییر) -->
+    <!-- جاوااسکریپت انیمیشن ستاره‌ها و شهاب‌سنگ‌ها -->
     <script>
         const canvas = document.getElementById('spaceCanvas');
         const ctx = canvas.getContext('2d');
@@ -297,6 +335,49 @@
         }
 
         animate();
+    </script>
+
+    <!-- جاوااسکریپت تغییر زبان -->
+    <script>
+        const translations = {
+            fa: {
+                brand: 'ایتا',
+                title: '500 دنبال کننده',
+                desc: 'در چنل ایتا عضو شوید!',
+                btn: 'دنبال کردن',
+                toggle: 'EN'
+            },
+            en: {
+                brand: 'Eitaa',
+                title: '500 Followers',
+                desc: 'Join our Eitaa channel!',
+                btn: 'Follow',
+                toggle: 'FA'
+            }
+        };
+
+        let currentLang = 'fa';
+
+        const brandText = document.getElementById('brandText');
+        const titleText = document.getElementById('titleText');
+        const descText = document.getElementById('descText');
+        const followBtn = document.getElementById('followBtn');
+        const langToggle = document.getElementById('langToggle');
+
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'fa' ? 'en' : 'fa';
+            const t = translations[currentLang];
+
+            brandText.textContent = t.brand;
+            titleText.textContent = t.title;
+            descText.textContent = t.desc;
+            followBtn.textContent = t.btn;
+            langToggle.textContent = t.toggle;
+
+            // تنظیم جهت صفحه و فونت
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+        });
     </script>
 </body>
 </html>
