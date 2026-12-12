@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 - Lost in Space</title>
+    <title>ایتا - دنبال کردن</title>
     <style>
         /* تنظیمات پایه و ریست قالب */
         * {
@@ -54,22 +54,22 @@
             max-width: 550px;
             text-align: center;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7),
-                        0 0 40px rgba(255, 0, 128, 0.05); /* هاله نوری ملایم قرمز/صورتی برای خطا */
+                        0 0 40px rgba(255, 0, 128, 0.05);
             margin: auto 0;
         }
 
-        /* عدد بزرگ 404 با استایل نئونی و فضایی */
+        /* عنوان اصلی (جایگزین عدد 404) با همان استایل نئونی و انیمیشن معلق */
         .error-code {
-            font-size: 6rem;
+            font-size: 5rem;
             font-weight: 900;
             letter-spacing: 5px;
-            line-height: 1;
-            margin-bottom: 0.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
             background: linear-gradient(45deg, #ff007f, #ff7700, #ffffff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 0 20px rgba(255, 0, 127, 0.4));
-            animation: float 4s ease-in-out infinite alternate; /* انیمیشن معلق بودن در فضا */
+            animation: float 4s ease-in-out infinite alternate;
         }
 
         /* عنوان خطا */
@@ -111,6 +111,7 @@
             cursor: pointer;
             transition: all 0.4s ease;
             animation: spacePulse 2s infinite alternate;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         /* افکت هاور دکمه */
@@ -131,7 +132,7 @@
             }
         }
 
-        /* انیمیشن معلق بودن عدد 404 در فضا */
+        /* انیمیشن معلق بودن کلمه ایتا در فضا */
         @keyframes float {
             0% {
                 transform: translateY(0px);
@@ -159,7 +160,8 @@
             }
             
             .error-code {
-                font-size: 4.5rem;
+                font-size: 3.5rem;
+                letter-spacing: 3px;
             }
 
             .h1-1 {
@@ -180,18 +182,18 @@
     <!-- کانتینر اصلی محتوا روی لایه انیمیشن -->
     <main class="main-container">
         <section class="wrapper">
-            <!-- عدد خطای معلق -->
-            <div class="error-code">404</div>
+            <!-- کلمه ایتا با همان استایل و انیمیشن عدد 404 -->
+            <div class="error-code">ایتا</div>
             
-            <h1 class="h1-1">LOST IN SPACE</h1>
+            <h1 class="h1-1">500 FOLLOWERS</h1>
             
             <h3 class="h3-1">
-                The page you are looking for has drifted into a black hole or never existed in this universe.
+              در چنل ایتا عضو شوید!
             </h3>
             
-            <!-- دکمه هدایت به صفحه اصلی (آدرس فایل اصلی خود را بجای index.html قرار دهید) -->
-            <a href="index.html" class="space-button-link">
-                <button class="space-button">RETURN TO HOME</button>
+            <!-- دکمه هدایت به صفحه دنبال کردن (آدرس خود را جایگزین کنید) -->
+            <a href="#" class="space-button-link">
+                <button class="space-button">دنبال کردن</button>
             </a>
         </section>
 
@@ -201,7 +203,7 @@
         </footer>
     </main>
 
-    <!-- جاوااسکریپت انیمیشن ستاره‌ها و شهاب‌سنگ‌ها -->
+    <!-- جاوااسکریپت انیمیشن ستاره‌ها و شهاب‌سنگ‌ها (بدون تغییر) -->
     <script>
         const canvas = document.getElementById('spaceCanvas');
         const ctx = canvas.getContext('2d');
