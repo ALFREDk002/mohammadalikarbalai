@@ -42,12 +42,12 @@
             padding: 2rem 1rem;
         }
 
-        /* دکمه تغییر زبان - بالا سمت راست */
+        /* ---------- دکمه تغییر زبان - ثابت بالا سمت راست ---------- */
         .lang-toggle {
-            position: absolute;
+            position: fixed;      /* ثابت می‌مونه هنگام اسکرول */
             top: 1.5rem;
             right: 1.5rem;
-            z-index: 10;
+            z-index: 100;         /* بالاتر از همه لایه‌ها */
             padding: 8px 16px;
             font-size: 0.85rem;
             font-weight: bold;
@@ -253,12 +253,11 @@
     <!-- بوم انیمیشن ستاره‌ها در پس‌زمینه قرار گرفت -->
     <canvas id="spaceCanvas"></canvas>
 
+    <!-- دکمه تغییر زبان - ثابت در هدر -->
+    <button class="lang-toggle" id="langToggle">FA</button>
+
     <!-- کل محتوا درون یک کانتینر اصلی برای کنترل چیدمان قرار دارد -->
     <main class="main-container">
-
-        <!-- دکمه تغییر زبان -->
-        <button class="lang-toggle" id="langToggle">FA</button>
-
         <section class="wrapper">
             <img src="https://drive.google.com/open?id=1Mu1ik-DCJlbFkSfybPSVfrpJ3w0E2uGA&authuser=0" alt="prof" class="image1"/>
 
