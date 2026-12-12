@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -42,6 +42,33 @@
             padding: 2rem 1rem;
         }
 
+        /* دکمه تغییر زبان - بالا سمت راست */
+        .lang-toggle {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 10;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-toggle:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(0, 191, 255, 0.6);
+            box-shadow: 0 0 18px rgba(0, 191, 255, 0.35);
+            transform: translateY(-2px);
+        }
+
         /* باکس اصلی معرفی با بلور کمتر شده و شیشه‌ای شفاف */
         .wrapper {
             background: rgba(255, 255, 255, 0.02);
@@ -54,7 +81,7 @@
             max-width: 550px;
             text-align: center;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7),
-                        0 0 40px rgba(255, 0, 128, 0.05); /* هاله نوری ملایم قرمز/صورتی برای خطا */
+                        0 0 40px rgba(255, 0, 128, 0.05);
             margin: auto 0;
         }
 
@@ -69,7 +96,7 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 0 20px rgba(255, 0, 127, 0.4));
-            animation: float 4s ease-in-out infinite alternate; /* انیمیشن معلق بودن در فضا */
+            animation: float 4s ease-in-out infinite alternate;
         }
 
         /* عنوان خطا */
@@ -113,11 +140,10 @@
             animation: spacePulse 2s infinite alternate;
         }
 
-        /* افکت هاور دکمه */
         .space-button:hover {
             transform: translateY(-3px) scale(1.02);
             background-position: right center;
-            box-shadow: 0 0 25px rgba(0, 191, 255, 0.6), 
+            box-shadow: 0 0 25px rgba(0, 191, 255, 0.6),
                         0 0 40px rgba(112, 0, 255, 0.4);
         }
 
@@ -157,7 +183,7 @@
                 padding: 2.5rem 1.2rem;
                 margin: auto 10px;
             }
-            
+
             .error-code {
                 font-size: 4.5rem;
             }
@@ -169,6 +195,13 @@
             .h3-1 {
                 font-size: 0.9rem;
             }
+
+            .lang-toggle {
+                top: 1rem;
+                right: 1rem;
+                padding: 6px 12px;
+                font-size: 0.75rem;
+            }
         }
     </style>
 </head>
@@ -179,25 +212,29 @@
 
     <!-- کانتینر اصلی محتوا روی لایه انیمیشن -->
     <main class="main-container">
+
+        <!-- دکمه تغییر زبان -->
+        <button class="lang-toggle" id="langToggle">FA</button>
+
         <section class="wrapper">
             <!-- عدد خطای معلق -->
             <div class="error-code">404</div>
-            
-            <h1 class="h1-1">LOST IN SPACE</h1>
-            
-            <h3 class="h3-1">
+
+            <h1 class="h1-1" id="titleText">LOST IN SPACE</h1>
+
+            <h3 class="h3-1" id="descText">
                 The page you are looking for has drifted into a black hole or never existed in this universe.
             </h3>
-            
-            <!-- دکمه هدایت به صفحه اصلی (آدرس فایل اصلی خود را بجای index.html قرار دهید) -->
+
+            <!-- دکمه هدایت به صفحه اصلی -->
             <a href="index.html" class="space-button-link">
-                <button class="space-button">RETURN TO HOME</button>
+                <button class="space-button" id="homeBtn">RETURN TO HOME</button>
             </a>
         </section>
 
         <!-- متن کپی‌رایت فوتر -->
         <footer class="footer">
-            <p>Created by Mohammad Ali Karbalai</p>
+            <p id="footerText">Created by Mohammad Ali Karbalai</p>
         </footer>
     </main>
 
@@ -264,9 +301,9 @@
 
             if (shootingStar) {
                 ctx.globalAlpha = shootingStar.alpha;
-                
+
                 let gradient = ctx.createLinearGradient(
-                    shootingStar.x, shootingStar.y, 
+                    shootingStar.x, shootingStar.y,
                     shootingStar.x - shootingStar.length, shootingStar.y - (shootingStar.length * (shootingStar.speedY / shootingStar.speedX))
                 );
                 gradient.addColorStop(0, '#ffffff');
@@ -278,7 +315,7 @@
                 ctx.beginPath();
                 ctx.moveTo(shootingStar.x, shootingStar.y);
                 ctx.lineTo(
-                    shootingStar.x - shootingStar.length, 
+                    shootingStar.x - shootingStar.length,
                     shootingStar.y - (shootingStar.length * (shootingStar.speedY / shootingStar.speedX))
                 );
                 ctx.stroke();
@@ -295,6 +332,48 @@
         }
 
         animate();
+    </script>
+
+    <!-- جاوااسکریپت تغییر زبان -->
+    <script>
+        const translations = {
+            en: {
+                title: 'LOST IN SPACE',
+                desc: 'The page you are looking for has drifted into a black hole or never existed in this universe.',
+                home: 'RETURN TO HOME',
+                footer: 'Created by Mohammad Ali Karbalai',
+                toggle: 'FA'
+            },
+            fa: {
+                title: 'گم‌شده در فضا',
+                desc: 'صفحه‌ای که دنبالش هستید به یک سیاه‌چاله کشیده شده یا هرگز در این جهان وجود نداشته است.',
+                home: 'بازگشت به خانه',
+                footer: 'ساخته شده توسط محمد علی کربلایی',
+                toggle: 'EN'
+            }
+        };
+
+        let currentLang = 'en';
+
+        const titleText = document.getElementById('titleText');
+        const descText = document.getElementById('descText');
+        const homeBtn = document.getElementById('homeBtn');
+        const footerText = document.getElementById('footerText');
+        const langToggle = document.getElementById('langToggle');
+
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'fa' : 'en';
+            const t = translations[currentLang];
+
+            titleText.textContent = t.title;
+            descText.textContent = t.desc;
+            homeBtn.textContent = t.home;
+            footerText.textContent = t.footer;
+            langToggle.textContent = t.toggle;
+
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+        });
     </script>
 </body>
 </html>
