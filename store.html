@@ -42,12 +42,12 @@
             padding: 2rem 1rem;
         }
 
-        /* دکمه تغییر زبان - بالا سمت راست */
+        /* ---------- دکمه تغییر زبان - ثابت بالا سمت راست ---------- */
         .lang-toggle {
-            position: absolute;
+            position: fixed;      /* ثابت می‌مونه هنگام اسکرول */
             top: 1.5rem;
             right: 1.5rem;
-            z-index: 10;
+            z-index: 100;         /* بالاتر از همه لایه‌ها */
             padding: 8px 16px;
             font-size: 0.85rem;
             font-weight: bold;
@@ -210,12 +210,11 @@
     <!-- بوم انیمیشن ستاره‌ها و شهاب‌سنگ‌ها در پس‌زمینه -->
     <canvas id="spaceCanvas"></canvas>
 
+    <!-- دکمه تغییر زبان - ثابت در هدر -->
+    <button class="lang-toggle" id="langToggle">FA</button>
+
     <!-- کانتینر اصلی محتوا روی لایه انیمیشن -->
     <main class="main-container">
-
-        <!-- دکمه تغییر زبان -->
-        <button class="lang-toggle" id="langToggle">FA</button>
-
         <section class="wrapper">
             <!-- عدد خطای معلق -->
             <div class="error-code">404</div>
