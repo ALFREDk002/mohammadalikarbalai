@@ -1,10 +1,252 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mohammad Ali Karbalai</title>
-    <link rel="stylesheet" href="./index.css"/>
+    <style>
+        /* تنظیمات پایه و ریست قالب */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #03030a;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* هدایت انیمیشن ستاره‌ها به دورترین لایه پس‌زمینه */
+        #spaceCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* کانتینر اصلی محتوا برای قرارگیری روی بوم انیمیشن */
+        .main-container {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        /* دکمه تغییر زبان - بالا سمت راست */
+        .lang-toggle {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 10;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-toggle:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(0, 191, 255, 0.6);
+            box-shadow: 0 0 18px rgba(0, 191, 255, 0.35);
+            transform: translateY(-2px);
+        }
+
+        /* باکس اصلی معرفی با بلور کمتر شده و شیشه‌ای شفاف */
+        .wrapper {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2.5rem 2rem;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 550px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7),
+                        0 0 40px rgba(0, 191, 255, 0.05);
+            margin: auto 0;
+        }
+
+        /* تصویر پروفایل با استایل سفینه فضایی */
+        .image1 {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(0, 191, 255, 0.5);
+            box-shadow: 0 0 25px rgba(0, 191, 255, 0.3);
+            margin-bottom: 1.5rem;
+            transition: transform 0.5s ease;
+        }
+
+        .image1:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        /* عنوان اصلی با گرادینت کهکشانی */
+        .h1-1 {
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffffff, #00bfff, #8a2be2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        /* متن توضیحات */
+        .h3-1 {
+            font-weight: 400;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #b0b0cc;
+            margin-bottom: 2.5rem;
+        }
+
+        /* کانتینر دکمه‌های ناوبری */
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+
+        /* استایل فضایی و نئونی دکمه‌های ۳ تایی */
+        .btn {
+            flex: 1;
+            display: inline-block;
+            text-decoration: none;
+            padding: 14px 0;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #e0e0ff;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(0, 191, 255, 0.2);
+            border-radius: 10px;
+            backdrop-filter: blur(2px);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+            box-shadow: 0 0 0 rgba(0, 191, 255, 0);
+        }
+
+        .btn:hover {
+            background: rgba(0, 191, 255, 0.15);
+            color: #ffffff;
+            border-color: #00bfff;
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 5px 15px rgba(0, 191, 255, 0.3);
+        }
+
+        /* دکمه اختصاصی و هایپراسپیس FOLLOW */
+        .space-button-link {
+            text-decoration: none;
+            display: block;
+            width: 100%;
+        }
+
+        .space-button {
+            width: 100%;
+            padding: 16px;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: white;
+            background: linear-gradient(45deg, #005fbc, #00bfff, #7000ff);
+            background-size: 200% auto;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            animation: spacePulse 2s infinite alternate;
+        }
+
+        .space-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            background-position: right center;
+            box-shadow: 0 0 25px rgba(0, 191, 255, 0.6),
+                        0 0 40px rgba(112, 0, 255, 0.4);
+        }
+
+        /* انیمیشن پالس نوری دکمه FOLLOW */
+        @keyframes spacePulse {
+            0% {
+                box-shadow: 0 4px 15px rgba(0, 191, 255, 0.3);
+            }
+            100% {
+                box-shadow: 0 4px 25px rgba(112, 0, 255, 0.5);
+            }
+        }
+
+        /* استایل بخش فوتر */
+        .footer {
+            width: 100%;
+            text-align: center;
+            padding-top: 2rem;
+            color: #4a4a6a;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        /* مدیا کوئری کاملاً ریسپانسیو برای نمایشگرهای کوچک موبایل */
+        @media (max-width: 480px) {
+            .wrapper {
+                padding: 2rem 1.2rem;
+                margin: auto 10px;
+            }
+
+            .image1 {
+                width: 110px;
+                height: 110px;
+            }
+
+            .h1-1 {
+                font-size: 1.5rem;
+                letter-spacing: 2px;
+            }
+
+            .h3-1 {
+                font-size: 0.9rem;
+                line-height: 1.6;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 12px 0;
+            }
+
+            .lang-toggle {
+                top: 1rem;
+                right: 1rem;
+                padding: 6px 12px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
 </head>
 <body class="body">
 
@@ -13,31 +255,35 @@
 
     <!-- کل محتوا درون یک کانتینر اصلی برای کنترل چیدمان قرار دارد -->
     <main class="main-container">
+
+        <!-- دکمه تغییر زبان -->
+        <button class="lang-toggle" id="langToggle">FA</button>
+
         <section class="wrapper">
             <img src="https://drive.google.com/open?id=1Mu1ik-DCJlbFkSfybPSVfrpJ3w0E2uGA&authuser=0" alt="prof" class="image1"/>
-            
-            <h1 class="h1-1">MOHAMMAD ALI KARBALAI</h1>
-            
-            <h3 class="h3-1">
+
+            <h1 class="h1-1" id="nameText">MOHAMMAD ALI KARBALAI</h1>
+
+            <h3 class="h3-1" id="descText">
                 Hey ! My name is Mohammad Ali Karbalai . I'm 19 . I'm Web Developer for now </br>
              , from IRAN.
             </h3>
 
             <!-- بخش دکمه‌های ناوبری -->
             <div class="nav-buttons">
-                <a href="./blog.html" class="btn btn1">BLOG</a>
-                <a href="./resume.html" class="btn btn2">RESUME</a>
-                <a href="./store.html" class="btn btn4">STORE</a>
+                <a href="./blog.html" class="btn btn1" id="btnBlog">BLOG</a>
+                <a href="./resume.html" class="btn btn2" id="btnResume">RESUME</a>
+                <a href="./store.html" class="btn btn4" id="btnStore">STORE</a>
             </div>
-            
+
             <a href="./follow.html" class="space-button-link">
-                <button class="space-button">FOLLOW</button>
+                <button class="space-button" id="btnFollow">FOLLOW</button>
             </a>
         </section>
 
         <!-- متن کپی‌رایت در پایین‌ترین بخش محتوا -->
         <footer class="footer">
-            <p>Created by Mohammad Ali Karbalai</p>
+            <p id="footerText">Created by Mohammad Ali Karbalai</p>
         </footer>
     </main>
 
@@ -103,9 +349,9 @@
 
             if (shootingStar) {
                 ctx.globalAlpha = shootingStar.alpha;
-                
+
                 let gradient = ctx.createLinearGradient(
-                    shootingStar.x, shootingStar.y, 
+                    shootingStar.x, shootingStar.y,
                     shootingStar.x - shootingStar.length, shootingStar.y - (shootingStar.length * (shootingStar.speedY / shootingStar.speedX))
                 );
                 gradient.addColorStop(0, '#ffffff');
@@ -117,7 +363,7 @@
                 ctx.beginPath();
                 ctx.moveTo(shootingStar.x, shootingStar.y);
                 ctx.lineTo(
-                    shootingStar.x - shootingStar.length, 
+                    shootingStar.x - shootingStar.length,
                     shootingStar.y - (shootingStar.length * (shootingStar.speedY / shootingStar.speedX))
                 );
                 ctx.stroke();
@@ -134,6 +380,61 @@
         }
 
         animate();
+    </script>
+
+    <!-- جاوااسکریپت تغییر زبان -->
+    <script>
+        const translations = {
+            en: {
+                name: 'MOHAMMAD ALI KARBALAI',
+                desc: "Hey ! My name is Mohammad Ali Karbalai . I'm 19 . I'm Web Developer for now , from IRAN.",
+                blog: 'BLOG',
+                resume: 'RESUME',
+                store: 'STORE',
+                follow: 'FOLLOW',
+                footer: 'Created by Mohammad Ali Karbalai',
+                toggle: 'FA'
+            },
+            fa: {
+                name: 'محمد علی کربلایی',
+                desc: 'سلام! اسم من محمد علی کربلایی هست. ۱۹ سالمه و فعلاً برنامه‌نویس وب هستم، اهل ایران.',
+                blog: 'بلاگ',
+                resume: 'رزومه',
+                store: 'فروشگاه',
+                follow: 'دنبال کردن',
+                footer: 'ساخته شده توسط محمد علی کربلایی',
+                toggle: 'EN'
+            }
+        };
+
+        let currentLang = 'en';
+
+        const nameText = document.getElementById('nameText');
+        const descText = document.getElementById('descText');
+        const btnBlog = document.getElementById('btnBlog');
+        const btnResume = document.getElementById('btnResume');
+        const btnStore = document.getElementById('btnStore');
+        const btnFollow = document.getElementById('btnFollow');
+        const footerText = document.getElementById('footerText');
+        const langToggle = document.getElementById('langToggle');
+
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'fa' : 'en';
+            const t = translations[currentLang];
+
+            nameText.textContent = t.name;
+            descText.textContent = t.desc;
+            btnBlog.textContent = t.blog;
+            btnResume.textContent = t.resume;
+            btnStore.textContent = t.store;
+            btnFollow.textContent = t.follow;
+            footerText.textContent = t.footer;
+            langToggle.textContent = t.toggle;
+
+            // تنظیم جهت صفحه
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+        });
     </script>
 </body>
 </html>
